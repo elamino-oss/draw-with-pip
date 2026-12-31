@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draw with Pip</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; style-src 'self' 'unsafe-inline'">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Draw with Pip">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="who" hidden>
+  <h1>Who’s drawing?</h1>
+  <div id="faces"></div>
+  <label class="big light file" id="who-load" hidden>Bring back saved drawings<input type="file" accept=".json,application/json" id="who-file"></label>
+  <p id="who-note"></p>
+</main>
+
+<main id="home">
+  <header class="hero">
+    <svg id="scene" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+    <div class="corner"><button class="icon full" aria-label="Full screen" hidden></button><button id="go-who" aria-label="Switch who’s drawing"></button></div>
+    <div class="hello">
+      <h1 id="title">Draw with Pip</h1>
+      <p>Pip the pencil shows you how, one step at a time.</p>
+      <div class="row">
+        <button class="big" id="go-next"></button>
+        <button class="big light" id="go-free">Free drawing</button>
+        <button class="big light" id="go-scene">Build a scene</button>
+        <button class="big light" id="go-photo">Draw a photo</button>
+        <button class="big light" id="go-gallery">My journal</button>
+      </div>
+    </div>
+  </header>
+  <button id="xp" aria-label="My artist level"></button>
+  <div id="levels" role="group" aria-label="Show pictures by level"></div>
+  <div id="shelves"></div>
+  <footer><button class="quiet" id="go-help">For grown-ups</button></footer>
+</main>
+
+<main id="gallery" hidden>
+  <div class="bar"><button class="big light" data-home>Home</button><h1>My journal</h1><label class="big file">Add a photo<input type="file" accept="image/*" id="g-photo"></label></div>
+  <p id="gallery-note"></p>
+  <div id="pictures"></div>
+</main>
+
+<main id="lesson" hidden>
+  <section class="panel">
+    <div class="top"><button class="icon" data-home aria-label="Home" id="b-home"></button><h2 id="l-name"></h2><button class="icon full" aria-label="Full screen" hidden></button><button class="icon" id="b-music" aria-label="Music" aria-pressed="false"></button></div>
+    <svg id="example" viewBox="0 0 1000 1000" role="img" aria-label="Example drawing"></svg>
+    <div class="talk">
+      <div id="parts" role="group" aria-label="Parts of this lesson"></div>
+      <p id="say" aria-live="polite"></p>
+      <div class="row helpers">
+        <button id="b-read" aria-pressed="false"></button>
+        <button id="b-show"></button>
+        <button id="b-tip" aria-pressed="false"></button>
+        <button id="b-trace" aria-pressed="true"></button>
+        <button id="b-where"></button>
+      </div>
+      <p id="turn"><b>Your turn!</b> <span id="card-say"></span></p>
+      <div class="row nav"><button class="big light" id="b-back">Back</button><button class="big" id="b-next">Next</button></div>
+    </div>
+  </section>
+  <section class="stage" id="stage">
+    <div id="paper">
+      <canvas id="c-paint"></canvas>
+      <svg id="guide" viewBox="0 0 1000 1000" aria-hidden="true"></svg>
+      <canvas id="c-ink"></canvas>
+    </div>
+    <svg id="demo" viewBox="0 0 1000 1000" role="img" aria-label="Pip drawing this step"></svg>
+  </section>
+  <section class="tools" id="tools" aria-label="Drawing tools"></section>
+</main>
+
+<div id="sheet" hidden><div id="card" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+<svg id="measure" width="1" height="1" aria-hidden="true"></svg>
+<div id="toast" role="status"></div>
+
+<script src="lessons.js"></script>
+<script src="host.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
